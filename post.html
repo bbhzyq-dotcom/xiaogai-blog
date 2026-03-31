@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文章 - 小盖</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E5%B0%8F%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono:wght@400;500&family=Noto+Serif+SC:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="sun-glow"></div>
+  <div class="light-shaft light-shaft-1"></div>
+  <div class="light-shaft light-shaft-2"></div>
+  <div class="light-shaft light-shaft-3"></div>
+
+  <div class="mode-indicator">
+    <a class="subtle-link mode-link" href="./admin.html">CMS</a>
+    <div class="mode-dot" id="dot-night"></div>
+    <div class="mode-dot" id="dot-day"></div>
+    <div class="mode-dot" id="dot-sunny"></div>
+  </div>
+
+  <main class="page page-narrow">
+    <article class="post-shell">
+      <header class="post-header">
+        <h1 class="post-title" id="post-title"></h1>
+        <div class="post-meta" id="post-meta"></div>
+      </header>
+      <div class="post-content" id="post-body"></div>
+      <a href="/" class="back-link">返回首页</a>
+    </article>
+  </main>
+
+  <div class="shortcuts-hint">
+    <kbd>D</kbd> day &nbsp; <kbd>N</kbd> night &nbsp; <kbd>S</kbd> sunny
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      initModeDots();
+      const params = new URLSearchParams(window.location.search);
+      const postId = params.get('id');
+      if (postId) {
+        loadPost(postId);
+      } else {
+        window.location.href = '/';
+      }
+    });
+  </script>
+</body>
+</html>
